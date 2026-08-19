@@ -1,0 +1,24 @@
+LISTADO GENERAL DE RESPALDOS
+
+Fecha de verificacion: 09/08/2026 22:21:56
+
+
+Name                 Length CreationTime        LastWriteTime
+----                 ------ ------------        -------------
+backup_base.sql        5731 08/08/2026 22:16:39 08/08/2026 22:17:50
+full_dia1.sql         12964 08/08/2026 23:24:23 08/08/2026 23:24:24
+full_dia2.sql         15052 09/08/2026 01:08:51 09/08/2026 01:08:51
+full_dia3.sql         17499 09/08/2026 01:47:39 09/08/2026 01:47:39
+full_dia4.sql         20126 09/08/2026 11:53:10 09/08/2026 12:51:12
+full_dia5.sql         22421 09/08/2026 12:18:18 09/08/2026 12:18:18
+incremental_dia1.bin   6196 09/08/2026 00:30:49 09/08/2026 00:30:49
+incremental_dia2.bin   1453 09/08/2026 01:11:53 09/08/2026 01:11:53
+incremental_dia3.bin   1730 09/08/2026 01:52:11 09/08/2026 01:52:11
+incremental_dia4.bin   2145 09/08/2026 11:55:56 09/08/2026 11:55:56
+incremental_dia5.bin   1615 09/08/2026 12:21:28 09/08/2026 12:21:28
+
+
+Archivos oficiales: 11
+
+Total backups completos: 88062 bytes
+Total backups incrementales: 13139 bytes

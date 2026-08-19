@@ -1,0 +1,35 @@
+@'
+COMANDOS PARA GENERAR BACKUPS COMPLETOS
+
+IMPORTANTE:
+Cada full_diaX.sql debe generarse cuando la base se encuentre en el estado correspondiente a ese dia.
+
+BACKUP BASE - SOLO ESTRUCTURA
+
+mysqldump --login-path=bd2 --no-data --databases hotel_bd2 --default-character-set=utf8mb4 --result-file="C:\Users\mario\Desktop\Practica1_BD2\02_backups_completos\backup_base.sql"
+
+
+BACKUP COMPLETO DIA 1
+
+mysqldump --login-path=bd2 --single-transaction --set-gtid-purged=OFF --databases hotel_bd2 --default-character-set=utf8mb4 --result-file="C:\Users\mario\Desktop\Practica1_BD2\02_backups_completos\full_dia1.sql"
+
+
+BACKUP COMPLETO DIA 2
+
+mysqldump --login-path=bd2 --single-transaction --set-gtid-purged=OFF --databases hotel_bd2 --default-character-set=utf8mb4 --result-file="C:\Users\mario\Desktop\Practica1_BD2\02_backups_completos\full_dia2.sql"
+
+
+BACKUP COMPLETO DIA 3
+
+mysqldump --login-path=bd2 --single-transaction --set-gtid-purged=OFF --databases hotel_bd2 --default-character-set=utf8mb4 --result-file="C:\Users\mario\Desktop\Practica1_BD2\02_backups_completos\full_dia3.sql"
+
+
+BACKUP COMPLETO DIA 4
+
+mysqldump --login-path=bd2 --single-transaction --set-gtid-purged=OFF --databases hotel_bd2 --default-character-set=utf8mb4 --result-file="C:\Users\mario\Desktop\Practica1_BD2\02_backups_completos\full_dia4.sql"
+
+
+BACKUP COMPLETO DIA 5
+
+mysqldump --login-path=bd2 --single-transaction --set-gtid-purged=OFF --databases hotel_bd2 --default-character-set=utf8mb4 --result-file="C:\Users\mario\Desktop\Practica1_BD2\02_backups_completos\full_dia5.sql"
+'@ | Set-Content ".\04_comandos\01_generar_backups_completos.txt" -Encoding UTF8

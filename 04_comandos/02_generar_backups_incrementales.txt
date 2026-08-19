@@ -1,0 +1,54 @@
+@'
+COMANDOS PARA GENERAR BACKUPS INCREMENTALES
+
+CONFIGURACION UTILIZADA:
+Hostname: DESKTOP-06J573U
+Login path: bd2
+Binary Log: habilitado
+Formato: ROW
+
+
+VERIFICAR BINARY LOGS
+
+mysql --login-path=bd2 -e "SHOW BINARY LOGS; SHOW MASTER STATUS;"
+
+
+CERRAR EL BINARY LOG ACTUAL
+
+mysql --login-path=bd2 -e "FLUSH BINARY LOGS;"
+
+
+INCREMENTAL DIA 1
+
+mysqlbinlog --login-path=bd2 --read-from-remote-server --raw "DESKTOP-06J573U-bin.000001"
+
+Rename-Item ".\DESKTOP-06J573U-bin.000001" ".\03_backups_incrementales\incremental_dia1.bin"
+
+
+INCREMENTAL DIA 2
+
+mysqlbinlog --login-path=bd2 --read-from-remote-server --raw "DESKTOP-06J573U-bin.000002"
+
+Rename-Item ".\DESKTOP-06J573U-bin.000002" ".\03_backups_incrementales\incremental_dia2.bin"
+
+
+INCREMENTAL DIA 3
+
+mysqlbinlog --login-path=bd2 --read-from-remote-server --raw "DESKTOP-06J573U-bin.000003"
+
+Rename-Item ".\DESKTOP-06J573U-bin.000003" ".\03_backups_incrementales\incremental_dia3.bin"
+
+
+INCREMENTAL DIA 4
+
+mysqlbinlog --login-path=bd2 --read-from-remote-server --raw "DESKTOP-06J573U-bin.000004"
+
+Rename-Item ".\DESKTOP-06J573U-bin.000004" ".\03_backups_incrementales\incremental_dia4.bin"
+
+
+INCREMENTAL DIA 5
+
+mysqlbinlog --login-path=bd2 --read-from-remote-server --raw "DESKTOP-06J573U-bin.000005"
+
+Rename-Item ".\DESKTOP-06J573U-bin.000005" ".\03_backups_incrementales\incremental_dia5.bin"
+'@ | Set-Content ".\04_comandos\02_generar_backups_incrementales.txt" -Encoding UTF8

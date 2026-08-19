@@ -1,0 +1,42 @@
+@'
+COMANDOS PARA RESTAURAR BACKUPS COMPLETOS
+
+IMPORTANTE:
+Cada backup completo se restaura de forma independiente.
+Antes de restaurar otro backup se elimina hotel_bd2.
+
+
+RESTAURAR DIA 1
+
+mysql --login-path=bd2 -e "DROP DATABASE IF EXISTS hotel_bd2;"
+
+Get-Content -Raw ".\02_backups_completos\full_dia1.sql" | mysql --login-path=bd2
+
+
+RESTAURAR DIA 2
+
+mysql --login-path=bd2 -e "DROP DATABASE IF EXISTS hotel_bd2;"
+
+Get-Content -Raw ".\02_backups_completos\full_dia2.sql" | mysql --login-path=bd2
+
+
+RESTAURAR DIA 3
+
+mysql --login-path=bd2 -e "DROP DATABASE IF EXISTS hotel_bd2;"
+
+Get-Content -Raw ".\02_backups_completos\full_dia3.sql" | mysql --login-path=bd2
+
+
+RESTAURAR DIA 4
+
+mysql --login-path=bd2 -e "DROP DATABASE IF EXISTS hotel_bd2;"
+
+Get-Content -Raw ".\02_backups_completos\full_dia4.sql" | mysql --login-path=bd2
+
+
+RESTAURAR DIA 5
+
+mysql --login-path=bd2 -e "DROP DATABASE IF EXISTS hotel_bd2;"
+
+Get-Content -Raw ".\02_backups_completos\full_dia5.sql" | mysql --login-path=bd2
+'@ | Set-Content ".\04_comandos\03_restaurar_backups_completos.txt" -Encoding UTF8

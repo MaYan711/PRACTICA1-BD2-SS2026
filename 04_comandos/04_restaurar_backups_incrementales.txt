@@ -1,0 +1,44 @@
+@'
+COMANDOS PARA RESTAURAR BACKUPS INCREMENTALES
+
+IMPORTANTE:
+La base se elimina una sola vez.
+Primero se restaura backup_base.sql.
+Luego se aplican los incrementales en orden.
+No se debe eliminar la base entre incrementales.
+
+
+ELIMINAR BASE ACTUAL
+
+mysql --login-path=bd2 -e "DROP DATABASE IF EXISTS hotel_bd2;"
+
+
+RESTAURAR BACKUP BASE
+
+Get-Content -Raw ".\02_backups_completos\backup_base.sql" | mysql --login-path=bd2
+
+
+APLICAR INCREMENTAL DIA 1
+
+mysqlbinlog ".\03_backups_incrementales\incremental_dia1.bin" | mysql --login-path=bd2
+
+
+APLICAR INCREMENTAL DIA 2
+
+mysqlbinlog ".\03_backups_incrementales\incremental_dia2.bin" | mysql --login-path=bd2
+
+
+APLICAR INCREMENTAL DIA 3
+
+mysqlbinlog ".\03_backups_incrementales\incremental_dia3.bin" | mysql --login-path=bd2
+
+
+APLICAR INCREMENTAL DIA 4
+
+mysqlbinlog ".\03_backups_incrementales\incremental_dia4.bin" | mysql --login-path=bd2
+
+
+APLICAR INCREMENTAL DIA 5
+
+mysqlbinlog ".\03_backups_incrementales\incremental_dia5.bin" | mysql --login-path=bd2
+'@ | Set-Content ".\04_comandos\04_restaurar_backups_incrementales.txt" -Encoding UTF8

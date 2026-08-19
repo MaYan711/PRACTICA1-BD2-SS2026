@@ -1,0 +1,62 @@
+@'
+COMANDOS PARA VERIFICAR RESTAURACIONES
+
+VERIFICAR TABLAS
+
+mysql --login-path=bd2 -e "USE hotel_bd2; SHOW TABLES;"
+
+
+VERIFICAR CONTEOS DESDE POWERSHELL
+
+mysql --login-path=bd2 -e "USE hotel_bd2; SELECT COUNT(*) AS clientes FROM CLIENTE; SELECT COUNT(*) AS habitaciones FROM HABITACION; SELECT COUNT(*) AS empleados FROM EMPLEADO; SELECT COUNT(*) AS reservas FROM RESERVA; SELECT COUNT(*) AS pagos FROM PAGO; SELECT COUNT(*) AS logs FROM LOG_HABITACION;"
+
+
+CONSULTA DE CONTEOS EN MYSQL WORKBENCH
+
+USE hotel_bd2;
+
+SELECT
+    NOW() AS fecha_hora_equipo,
+    (SELECT COUNT(*) FROM CLIENTE) AS total_clientes,
+    (SELECT COUNT(*) FROM HABITACION) AS total_habitaciones,
+    (SELECT COUNT(*) FROM EMPLEADO) AS total_empleados,
+    (SELECT COUNT(*) FROM RESERVA) AS total_reservas,
+    (SELECT COUNT(*) FROM PAGO) AS total_pagos,
+    (SELECT COUNT(*) FROM LOG_HABITACION) AS total_logs;
+
+
+CONSULTAS SELECT
+
+SELECT NOW() AS fecha_hora_equipo, c.* FROM CLIENTE c;
+
+SELECT NOW() AS fecha_hora_equipo, h.* FROM HABITACION h;
+
+SELECT NOW() AS fecha_hora_equipo, e.* FROM EMPLEADO e;
+
+SELECT NOW() AS fecha_hora_equipo, r.* FROM RESERVA r;
+
+SELECT NOW() AS fecha_hora_equipo, p.* FROM PAGO p;
+
+SELECT NOW() AS fecha_hora_equipo, l.* FROM LOG_HABITACION l;
+
+
+RESULTADOS ESPERADOS
+
+Backup base:
+0, 0, 0, 0, 0, 0
+
+Dia 1:
+50, 50, 50, 0, 0, 0
+
+Dia 2:
+50, 50, 50, 50, 0, 0
+
+Dia 3:
+50, 50, 50, 50, 0, 50
+
+Dia 4:
+50, 50, 50, 50, 50, 50
+
+Dia 5:
+50, 50, 50, 50, 50, 100
+'@ | Set-Content ".\04_comandos\05_verificar_restauraciones.txt" -Encoding UTF8
